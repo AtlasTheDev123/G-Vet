@@ -1,4 +1,4 @@
-# G-VET ASSET & iSTOR SYSTEM v2.0
+# G-VET ASSET & iSTOR SYSTEM v0.1.0
 
 ## Malaysian Government Official System
 
@@ -12,7 +12,7 @@
 
 ---
 
-## 🆕 What's New in v2.5 (Dec 2025)
+## 🆕 What's New in v0.1.0 (Dec 2025)
 
 - ✅ **7 Controllers** - Complete MVC architecture
 - ✅ **4 Validators** - Joi schema validation for all endpoints
