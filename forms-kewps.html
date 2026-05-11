@@ -270,21 +270,329 @@
 
         <!-- KEW.PS-3: Stock Card -->
         <div id="kewps3" class="form-container bg-white rounded-xl shadow-lg p-8 mb-8" style="display: none;">
-            <div class="text-center py-12">
-                <i class="fas fa-clipboard-check text-6xl text-blue-600 mb-4"></i>
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">KEW.PS-3: Stock Card</h3>
-                <p class="text-gray-600">Kad Stok / Stock Card</p>
-                <p class="text-sm text-gray-500 mt-4">Individual item stock tracking card</p>
+            <div class="form-header border-b-4 border-blue-900 pb-4 mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="gov-seal bg-blue-900 rounded-full flex items-center justify-center">
+                            <i class="fas fa-clipboard-check text-white text-3xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-600">KERAJAAN MALAYSIA</p>
+                            <h2 class="text-2xl font-bold text-blue-900">KEW.PS-3</h2>
+                            <p class="text-sm text-gray-700">KAD STOK</p>
+                            <p class="text-xs text-gray-500">(Stock Card)</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-600">No. Kad / Card No:</p>
+                        <input type="text" class="border-2 border-gray-400 text-right w-40 px-2 py-1 font-bold" placeholder="PS3-______">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Jabatan / Department:</p>
+                    <input type="text" class="w-full border-b-2 border-gray-300 px-2 py-1" value="Jabatan Perkhidmatan Veterinar Negeri Perak">
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Stor / Store:</p>
+                    <select class="w-full border-2 border-gray-300 rounded px-2 py-1">
+                        <option>-- Pilih Stor --</option>
+                        <option>Stor Utama / Main Store</option>
+                        <option>Stor Unit Kambing</option>
+                        <option>Stor Unit Lembu</option>
+                        <option>Stor Unit Kesihatan</option>
+                        <option>Stor Unit RnD</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                <h3 class="font-bold text-blue-900 mb-3">MAKLUMAT BARANG / ITEM INFORMATION</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm font-bold mb-1">Kod Barang / Item Code: <span class="text-red-600">*</span></p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: MED-001">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Perihal Barang / Item Description: <span class="text-red-600">*</span></p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Nama barang">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Unit:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: Botol, Kotak, Kg">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Minimum Stock Level:</p>
+                        <input type="number" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                </div>
+            </div>
+
+            <table class="w-full border-2 border-gray-800 mb-6">
+                <thead class="bg-blue-900 text-white">
+                    <tr>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Tarikh<br>Date</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Rujukan<br>Reference</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Penerimaan<br>Received</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Pengeluaran<br>Issued</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Baki<br>Balance</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Catatan<br>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3"><input type="date" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none" placeholder="No. baucar"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3"><input type="date" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none" placeholder="No. baucar"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3"><input type="date" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none" placeholder="No. baucar"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3"><input type="date" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none" placeholder="No. baucar"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3"><input type="date" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none" placeholder="No. baucar"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="bg-blue-100 font-bold">
+                        <td colspan="2" class="border border-gray-300 px-2 py-2 text-right">BAKI SEMASA / CURRENT BALANCE:</td>
+                        <td class="border border-gray-300 px-2 py-2 text-center"><input type="number" class="w-full outline-none text-center bg-blue-100 font-bold" readonly></td>
+                        <td class="border border-gray-300 px-2 py-2 text-center"><input type="number" class="w-full outline-none text-center bg-blue-100 font-bold" readonly></td>
+                        <td class="border border-gray-300 px-2 py-2 text-center"><input type="number" class="w-full outline-none text-center bg-blue-100 font-bold" readonly></td>
+                        <td class="border border-gray-300 px-2 py-2"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Disemak Oleh / Verified By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Penyelia Stor / Store Supervisor">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Diluluskan Oleh / Approved By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Pengurus Unit / Unit Manager">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+            </div>
+
+            <div class="border-t-2 border-gray-300 pt-4 mt-6">
+                <p class="text-xs text-gray-600 text-center">
+                    <i class="fas fa-chart-line text-blue-600 mr-1"></i>
+                    Kad stok ini menunjukkan pergerakan stok dan baki semasa barang<br>
+                    This stock card shows item movement and current balance
+                </p>
             </div>
         </div>
 
         <!-- KEW.PS-7: Issue Voucher -->
         <div id="kewps7" class="form-container bg-white rounded-xl shadow-lg p-8 mb-8" style="display: none;">
-            <div class="text-center py-12">
-                <i class="fas fa-upload text-6xl text-orange-600 mb-4"></i>
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">KEW.PS-7: Issue Voucher</h3>
-                <p class="text-gray-600">Baucar Keluaran Stor / Store Issue Voucher</p>
-                <p class="text-sm text-gray-500 mt-4">Store issuance documentation</p>
+            <div class="form-header border-b-4 border-orange-900 pb-4 mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="gov-seal bg-orange-900 rounded-full flex items-center justify-center">
+                            <i class="fas fa-upload text-white text-3xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-600">KERAJAAN MALAYSIA</p>
+                            <h2 class="text-2xl font-bold text-orange-900">KEW.PS-7</h2>
+                            <p class="text-sm text-gray-700">BAUCAR KELUARAN STOR</p>
+                            <p class="text-xs text-gray-500">(Store Issue Voucher)</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-600">No. Baucar / Voucher No:</p>
+                        <input type="text" class="border-2 border-gray-400 text-right w-40 px-2 py-1 font-bold" placeholder="PS7-______">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Jabatan / Department:</p>
+                    <input type="text" class="w-full border-b-2 border-gray-300 px-2 py-1" value="Jabatan Perkhidmatan Veterinar Negeri Perak">
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Stor / Store:</p>
+                    <select class="w-full border-2 border-gray-300 rounded px-2 py-1">
+                        <option>-- Pilih Stor --</option>
+                        <option>Stor Utama / Main Store</option>
+                        <option>Stor Unit Kambing</option>
+                        <option>Stor Unit Lembu</option>
+                        <option>Stor Unit Kesihatan</option>
+                        <option>Stor Unit RnD</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Tarikh Keluaran / Issue Date:</p>
+                    <input type="date" class="border-2 border-gray-300 rounded px-3 py-2 w-full">
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">No. Permintaan / Requisition No:</p>
+                    <input type="text" class="border-2 border-gray-300 rounded px-3 py-2 w-full">
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Unit Penerima / Receiving Unit:</p>
+                    <select class="w-full border-2 border-gray-300 rounded px-2 py-1">
+                        <option>-- Pilih Unit --</option>
+                        <option>Unit Kambing</option>
+                        <option>Unit Lembu</option>
+                        <option>Unit Ostrich</option>
+                        <option>Unit Puyuh</option>
+                        <option>Unit Rusa</option>
+                        <option>Unit Arnab</option>
+                        <option>Unit RnD</option>
+                        <option>Unit Agro</option>
+                        <option>Unit Latihan</option>
+                        <option>Unit Pentadbiran</option>
+                        <option>Unit Kesihatan</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="w-full border-2 border-gray-800 mb-6">
+                <thead class="bg-orange-900 text-white">
+                    <tr>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Bil</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Kod Barang<br>Item Code</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Perihal<br>Description</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Unit</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Kuantiti<br>Quantity</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Harga/Unit<br>Price/Unit (RM)</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Jumlah<br>Total (RM)</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Lokasi Stor<br>Store Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3 text-center">1</td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-20 outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" step="0.01" class="w-full outline-none text-right"></td>
+                        <td class="border border-gray-300 px-2 py-3 bg-gray-50"><input type="number" step="0.01" class="w-full outline-none text-right bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3 text-center">2</td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-20 outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" step="0.01" class="w-full outline-none text-right"></td>
+                        <td class="border border-gray-300 px-2 py-3 bg-gray-50"><input type="number" step="0.01" class="w-full outline-none text-right bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3 text-center">3</td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-20 outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" step="0.01" class="w-full outline-none text-right"></td>
+                        <td class="border border-gray-300 px-2 py-3 bg-gray-50"><input type="number" step="0.01" class="w-full outline-none text-right bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3 text-center">4</td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-20 outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" step="0.01" class="w-full outline-none text-right"></td>
+                        <td class="border border-gray-300 px-2 py-3 bg-gray-50"><input type="number" step="0.01" class="w-full outline-none text-right bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-3 text-center">5</td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-20 outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="number" step="0.01" class="w-full outline-none text-right"></td>
+                        <td class="border border-gray-300 px-2 py-3 bg-gray-50"><input type="number" step="0.01" class="w-full outline-none text-right bg-gray-50" readonly></td>
+                        <td class="border border-gray-300 px-2 py-3"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="bg-orange-100 font-bold">
+                        <td colspan="6" class="border border-gray-300 px-2 py-2 text-right">JUMLAH KESELURUHAN / GRAND TOTAL:</td>
+                        <td class="border border-gray-300 px-2 py-2 text-right"><input type="number" step="0.01" class="w-full outline-none text-right bg-orange-100 font-bold" readonly></td>
+                        <td class="border border-gray-300 px-2 py-2"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold mb-2">Tujuan Penggunaan / Purpose of Use:</p>
+                <textarea class="w-full border-2 border-gray-300 rounded p-3 h-20" placeholder="Nyatakan tujuan penggunaan barang..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Diminta Oleh / Requested By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Nama / Name">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Dikeluarkan Oleh / Issued By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Penyelia Stor / Store Supervisor">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Diterima Oleh / Received By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Nama Penerima / Receiver Name">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="No. Kad Pengenalan / IC No.">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+            </div>
+
+            <div class="border-t-2 border-gray-300 pt-4 mt-6">
+                <p class="text-xs text-gray-600 text-center">
+                    <i class="fas fa-handshake text-orange-600 mr-1"></i>
+                    Baucar ini mengesahkan bahawa barang telah dikeluarkan dari stor dan diterima oleh pihak yang berkenaan<br>
+                    This voucher confirms that items have been issued from store and received by the concerned party
+                </p>
             </div>
         </div>
     </main>

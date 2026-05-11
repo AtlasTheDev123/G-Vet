@@ -249,11 +249,159 @@
                     <i class="fas fa-info-circle mr-1"></i>
                     Borang ini hendaklah disimpan sebagai rekod tetap mengikut jadual pelupusan dokumen kerajaan<br>
                     This form shall be kept as permanent record according to government document disposal schedule
+        </div>
+
+        <!-- KEW.PA-2: Rejection Note -->
+        <div id="kewpa2" class="form-container bg-white rounded-xl shadow-lg p-8 mb-8" style="display: none;">
+            <div class="form-header border-b-4 border-red-900 pb-4 mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="gov-seal bg-red-900 rounded-full flex items-center justify-center">
+                            <i class="fas fa-times-circle text-white text-3xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-600">KERAJAAN MALAYSIA</p>
+                            <h2 class="text-2xl font-bold text-red-900">KEW.PA-2</h2>
+                            <p class="text-sm text-gray-700">NOTA PENOLAKAN ASET ALIH</p>
+                            <p class="text-xs text-gray-500">(Rejection Note for Movable Assets)</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-600">No. Rujukan / Ref No:</p>
+                        <input type="text" class="border-b-2 border-gray-300 text-right w-40 focus:border-red-600 outline-none" placeholder="____________">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Jabatan / Department:</p>
+                    <input type="text" class="w-full border-b-2 border-gray-300 px-2 py-1" value="Jabatan Perkhidmatan Veterinar Negeri Perak">
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Unit / Unit:</p>
+                    <select class="w-full border-2 border-gray-300 rounded px-2 py-1">
+                        <option>-- Pilih Unit --</option>
+                        <option>Unit Stor</option>
+                        <option>Unit Kambing</option>
+                        <option>Unit Ostrich</option>
+                        <option>Unit Puyuh</option>
+                        <option>Unit Lembu</option>
+                        <option>Unit Rusa</option>
+                        <option>Unit RnD</option>
+                        <option>Unit Agro</option>
+                        <option>Unit Arnab</option>
+                        <option>Unit Latihan</option>
+                        <option>Unit Pentadbiran</option>
+                        <option>Unit Kesihatan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold mb-2">Tarikh Penolakan / Date of Rejection:</p>
+                <input type="date" class="border-2 border-gray-300 rounded px-3 py-2">
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg mb-6">
+                <h3 class="font-bold text-red-900 mb-3">SEBAB PENOLAKAN / REJECTION REASON</h3>
+                <div class="mb-4">
+                    <p class="text-sm font-bold mb-2">Sebab Penolakan / Rejection Reason: <span class="text-red-600">*</span></p>
+                    <select class="w-full border-2 border-gray-300 rounded px-2 py-2 mb-2">
+                        <option>-- Pilih Sebab --</option>
+                        <option>Kualiti tidak memenuhi spesifikasi / Quality does not meet specifications</option>
+                        <option>Kerosakan / Damaged</option>
+                        <option>Tidak lengkap / Incomplete</option>
+                        <option>Tidak sesuai / Not suitable</option>
+                        <option>Dokumen tidak lengkap / Incomplete documentation</option>
+                        <option>Lain-lain / Others</option>
+                    </select>
+                    <textarea class="w-full border-2 border-gray-300 rounded p-3 h-20" placeholder="Penerangan terperinci sebab penolakan..."></textarea>
+                </div>
+            </div>
+
+            <table class="w-full border-2 border-gray-800 mb-6">
+                <thead class="bg-red-900 text-white">
+                    <tr>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Bil</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Kod Aset<br>Asset Code</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Perihal Aset<br>Asset Description</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Kuantiti<br>Quantity</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Nilai (RM)<br>Value</th>
+                        <th class="border border-gray-300 px-2 py-2 text-xs">Pembekal<br>Supplier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-4 text-center">1</td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="number" step="0.01" class="w-full outline-none text-right"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-4 text-center">2</td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="number" step="0.01" class="w-full outline-none text-right"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-2 py-4 text-center">3</td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="text" class="w-full outline-none"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="number" class="w-full outline-none text-center"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="number" step="0.01" class="w-full outline-none text-right"></td>
+                        <td class="border border-gray-300 px-2 py-4"><input type="text" class="w-full outline-none"></td>
+                    </tr>
+                    <tr class="bg-red-100 font-bold">
+                        <td colspan="3" class="border border-gray-300 px-2 py-2 text-right">JUMLAH / TOTAL:</td>
+                        <td class="border border-gray-300 px-2 py-2 text-center"><input type="number" class="w-full outline-none text-center bg-red-100 font-bold"></td>
+                        <td class="border border-gray-300 px-2 py-2 text-right"><input type="number" step="0.01" class="w-full outline-none text-right bg-red-100 font-bold"></td>
+                        <td class="border border-gray-300 px-2 py-2"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold mb-2">Tindakan Susulan / Follow-up Action:</p>
+                <textarea class="w-full border-2 border-gray-300 rounded p-3 h-20" placeholder="Tindakan yang akan diambil terhadap aset yang ditolak..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6 mb-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Ditolak Oleh / Rejected By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Nama / Name">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Disahkan Oleh / Confirmed By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Nama / Name">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Diluluskan Oleh / Approved By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Nama / Name">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+            </div>
+
+            <div class="border-t-2 border-gray-300 pt-4">
+                <p class="text-xs text-gray-600 text-center">
+                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                    Borang penolakan hendaklah disimpan sebagai rekod dan aset yang ditolak hendaklah dikembalikan kepada pembekal<br>
+                    Rejection form shall be kept as record and rejected assets shall be returned to supplier
                 </p>
             </div>
         </div>
-
-        <!-- More forms will be added similarly -->
         <div id="kewpa3" class="form-container bg-white rounded-xl shadow-lg p-8 mb-8" style="display: none;">
             <!-- KEW.PA-3 Asset Register content similar structure -->
             <div class="text-center py-12">

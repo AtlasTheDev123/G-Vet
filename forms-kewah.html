@@ -290,23 +290,369 @@
             </div>
         </div>
 
-        <!-- KEW.AH-2: Health Record -->
+        <!-- KEW.AH-2: Animal Rejection -->
         <div id="kewah2" class="form-container bg-white rounded-xl shadow-lg p-8 mb-8" style="display: none;">
-            <div class="text-center py-12">
-                <i class="fas fa-heartbeat text-6xl text-green-600 mb-4"></i>
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">KEW.AH-2: Health Record</h3>
-                <p class="text-gray-600">Rekod Kesihatan Haiwan / Animal Health Record</p>
-                <p class="text-sm text-gray-500 mt-4">Medical history and treatment log</p>
+            <div class="form-header border-b-4 border-red-900 pb-4 mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="gov-seal bg-red-900 rounded-full flex items-center justify-center">
+                            <i class="fas fa-times-circle text-white text-3xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-600">KERAJAAN MALAYSIA</p>
+                            <h2 class="text-2xl font-bold text-red-900">KEW.AH-2</h2>
+                            <p class="text-sm text-gray-700">NOTA PENOLAKAN HAIWAN</p>
+                            <p class="text-xs text-gray-500">(Animal Rejection Note)</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-600">No. Penolakan / Rejection No:</p>
+                        <input type="text" class="border-2 border-gray-400 text-right w-40 px-2 py-1 font-bold" placeholder="AH2-______">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Unit Ternakan / Livestock Unit:</p>
+                    <select class="w-full border-2 border-gray-300 rounded px-2 py-1">
+                        <option>-- Pilih Unit --</option>
+                        <option>Unit Kambing (Goat)</option>
+                        <option>Unit Lembu (Cattle)</option>
+                        <option>Unit Ostrich</option>
+                        <option>Unit Puyuh (Quail)</option>
+                        <option>Unit Rusa (Deer)</option>
+                        <option>Unit Arnab (Rabbit)</option>
+                    </select>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Tarikh Penolakan / Rejection Date:</p>
+                    <input type="date" class="border-2 border-gray-300 rounded px-3 py-2 w-full">
+                </div>
+            </div>
+
+            <div class="bg-red-50 p-4 rounded-lg mb-6">
+                <h3 class="font-bold text-red-900 mb-3">MAKLUMAT HAIWAN / ANIMAL INFORMATION</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm font-bold mb-1">No. Tag / Tag Number: <span class="text-red-600">*</span></p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: GTG-001">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Spesies / Species: <span class="text-red-600">*</span></p>
+                        <select class="w-full border-2 border-gray-300 rounded px-2 py-2">
+                            <option>-- Pilih --</option>
+                            <option>Kambing (Goat)</option>
+                            <option>Lembu (Cattle)</option>
+                            <option>Ostrich</option>
+                            <option>Puyuh (Quail)</option>
+                            <option>Rusa (Deer)</option>
+                            <option>Arnab (Rabbit)</option>
+                            <option>Kerbau (Buffalo)</option>
+                            <option>Kuda (Horse)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Baka / Breed:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: Boer, Jamnapari">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Jantina / Gender:</p>
+                        <select class="w-full border-2 border-gray-300 rounded px-2 py-2">
+                            <option>-- Pilih --</option>
+                            <option>Jantan / Male</option>
+                            <option>Betina / Female</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mb-6">
+                <h3 class="font-bold text-yellow-900 mb-3">SEBAB PENOLAKAN / REJECTION REASON</h3>
+                <div class="mb-4">
+                    <p class="text-sm font-bold mb-2">Sebab Penolakan / Rejection Reason: <span class="text-red-600">*</span></p>
+                    <select class="w-full border-2 border-gray-300 rounded px-2 py-2 mb-2">
+                        <option>-- Pilih Sebab --</option>
+                        <option>Kualiti tidak memenuhi spesifikasi / Quality does not meet specifications</option>
+                        <option>Haiwan sakit / Sick animal</option>
+                        <option>Umur tidak sesuai / Age not suitable</option>
+                        <option>Baka tidak betul / Wrong breed</option>
+                        <option>Dokumen tidak lengkap / Incomplete documentation</option>
+                        <option>Lain-lain / Others</option>
+                    </select>
+                    <textarea class="w-full border-2 border-gray-300 rounded p-3 h-20" placeholder="Penerangan terperinci sebab penolakan..."></textarea>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold mb-2">Catatan Tambahan / Additional Remarks:</p>
+                <textarea class="w-full border-2 border-gray-300 rounded p-3 h-20" placeholder="Catatan tambahan jika perlu..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Ditolak Oleh / Rejected By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Nama / Name">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Disahkan Oleh / Confirmed By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Pegawai Veterinar / Veterinary Officer">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Diluluskan Oleh / Approved By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Pengurus Unit / Unit Manager">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+            </div>
+
+            <div class="border-t-2 border-gray-300 pt-4 mt-6">
+                <p class="text-xs text-gray-600 text-center">
+                    <i class="fas fa-exclamation-triangle text-red-600 mr-1"></i>
+                    Penolakan haiwan hendaklah direkodkan dengan teliti dan dilaporkan kepada pihak berkaitan<br>
+                    Animal rejection must be recorded carefully and reported to relevant parties
+                </p>
             </div>
         </div>
 
-        <!-- KEW.AH-3: Vaccination Log -->
+        <!-- KEW.AH-3: Category A Register -->
         <div id="kewah3" class="form-container bg-white rounded-xl shadow-lg p-8 mb-8" style="display: none;">
-            <div class="text-center py-12">
-                <i class="fas fa-syringe text-6xl text-blue-600 mb-4"></i>
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">KEW.AH-3: Vaccination Log</h3>
-                <p class="text-gray-600">Rekod Vaksinasi / Vaccination Record</p>
-                <p class="text-sm text-gray-500 mt-4">Immunization schedule and history</p>
+            <div class="form-header border-b-4 border-blue-900 pb-4 mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="gov-seal bg-blue-900 rounded-full flex items-center justify-center">
+                            <i class="fas fa-book text-white text-3xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-600">KERAJAAN MALAYSIA</p>
+                            <h2 class="text-2xl font-bold text-blue-900">KEW.AH-3</h2>
+                            <p class="text-sm text-gray-700">DAFTAR HAIWAN KATEGORI A</p>
+                            <p class="text-xs text-gray-500">(Category A Animal Register)</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-600">No. Daftar / Register No:</p>
+                        <input type="text" class="border-2 border-gray-400 text-right w-40 px-2 py-1 font-bold" placeholder="AH3-______">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Unit Ternakan / Livestock Unit:</p>
+                    <select class="w-full border-2 border-gray-300 rounded px-2 py-1">
+                        <option>-- Pilih Unit --</option>
+                        <option>Unit Kambing (Goat)</option>
+                        <option>Unit Lembu (Cattle)</option>
+                        <option>Unit Ostrich</option>
+                        <option>Unit Puyuh (Quail)</option>
+                        <option>Unit Rusa (Deer)</option>
+                        <option>Unit Arnab (Rabbit)</option>
+                    </select>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Tarikh Daftar / Registration Date:</p>
+                    <input type="date" class="border-2 border-gray-300 rounded px-3 py-2 w-full">
+                </div>
+            </div>
+
+            <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                <h3 class="font-bold text-blue-900 mb-3">MAKLUMAT PENDAFTARAN / REGISTRATION INFORMATION</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm font-bold mb-1">No. Pendaftaran Kebangsaan / National Registration No:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Format: MINISTRY/DEPT/CENTER/CATEGORY/YEAR/SERIAL">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Kod Kebangsaan / National Code:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Kumpulan / Group:</p>
+                        <select class="w-full border-2 border-gray-300 rounded px-2 py-2">
+                            <option>-- Pilih --</option>
+                            <option>Mammal</option>
+                            <option>Aves</option>
+                            <option>Reptile</option>
+                            <option>Amfibia</option>
+                            <option>Insecta</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Kelas / Class:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: Bovidae, Equidae">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Famili / Family:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: Babi, Badak Air">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Baka / Breed:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: Kambing Boer, Lembu Kedah">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-green-50 p-4 rounded-lg mb-6">
+                <h3 class="font-bold text-green-900 mb-3">MAKLUMAT HAIWAN / ANIMAL INFORMATION</h3>
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <p class="text-sm font-bold mb-1">No. Tag / Tag Number: <span class="text-red-600">*</span></p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: GTG-001">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Pengelasan / Classification:</p>
+                        <select class="w-full border-2 border-gray-300 rounded px-2 py-2">
+                            <option>-- Pilih --</option>
+                            <option>Induk / Parent</option>
+                            <option>Pejantan / Stud</option>
+                            <option>Jantan / Male</option>
+                            <option>Betina / Female</option>
+                            <option>Anak Jantan / Male Offspring</option>
+                            <option>Anak Betina / Female Offspring</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Jantina / Gender:</p>
+                        <select class="w-full border-2 border-gray-300 rounded px-2 py-2">
+                            <option>-- Pilih --</option>
+                            <option>Jantan / Male</option>
+                            <option>Betina / Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Tarikh Lahir / Date of Birth:</p>
+                        <input type="date" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Umur pada Pemerolehan / Age at Acquisition:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: 3 bulan">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Berat pada Pemerolehan / Weight at Acquisition (kg):</p>
+                        <input type="number" step="0.1" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-purple-50 p-4 rounded-lg mb-6">
+                <h3 class="font-bold text-purple-900 mb-3">MAKLUMAT SUMBER & PEMEROLEHAN / SOURCE & ACQUISITION INFORMATION</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm font-bold mb-1">No. Pengenalan / Identification Number:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">No. Kelompok / Batch Number:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">No. Pesanan Pembelian / Purchase Order Number:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">No. Kontrak / Contract Number:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Nama Pembekal / Supplier Name:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Alamat Pembekal / Supplier Address:</p>
+                        <textarea class="w-full border-2 border-gray-300 rounded p-2 h-16"></textarea>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Harga Pembelian Asal / Original Purchase Price (RM):</p>
+                        <input type="number" step="0.01" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Tarikh Pembelian / Purchase Date:</p>
+                        <input type="date" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-yellow-50 p-4 rounded-lg mb-6">
+                <h3 class="font-bold text-yellow-900 mb-3">STATUS SEMASA & PENEMPATAN / CURRENT STATUS & PLACEMENT</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm font-bold mb-1">Umur Anggaran Semasa / Current Estimated Age:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2" placeholder="Contoh: 2 tahun 3 bulan">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Lokasi Semasa / Current Location:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Status Kesihatan / Health Status:</p>
+                        <select class="w-full border-2 border-gray-300 rounded px-2 py-2">
+                            <option>-- Pilih --</option>
+                            <option>Sihat / Healthy</option>
+                            <option>Sakit / Sick</option>
+                            <option>Cedera / Injured</option>
+                            <option>Dalam Rawatan / Under Treatment</option>
+                            <option>Mati / Dead</option>
+                            <option>Hilang / Missing</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Nilai Anggaran Semasa / Current Estimated Value (RM):</p>
+                        <input type="number" step="0.01" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Tarikh Penilaian Terakhir / Last Valuation Date:</p>
+                        <input type="date" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold mb-1">Pegawai Penilaian / Valuation Officer:</p>
+                        <input type="text" class="w-full border-2 border-gray-300 rounded px-3 py-2">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-sm font-bold mb-2">Catatan & Dokumentasi / Notes & Documentation:</p>
+                <textarea class="w-full border-2 border-gray-300 rounded p-3 h-20" placeholder="Rekod pemeriksaan, pemindahan, pelupusan, kehilangan, kematian, dll..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6">
+                <div>
+                    <p class="text-sm font-bold mb-2">Didaftarkan Oleh / Registered By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Nama / Name">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Disahkan Oleh / Verified By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Pegawai Veterinar / Veterinary Officer">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+                <div>
+                    <p class="text-sm font-bold mb-2">Diluluskan Oleh / Approved By:</p>
+                    <div class="signature-box mb-2"></div>
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm" placeholder="Pengurus Unit / Unit Manager">
+                    <input type="text" class="w-full border-b border-gray-300 px-2 text-sm mt-1" placeholder="Jawatan / Position">
+                    <p class="text-xs text-gray-600 mt-1">Tarikh / Date: <input type="date" class="border-b border-gray-300"></p>
+                </div>
+            </div>
+
+            <div class="border-t-2 border-gray-300 pt-4 mt-6">
+                <p class="text-xs text-gray-600 text-center">
+                    <i class="fas fa-shield-alt text-blue-600 mr-1"></i>
+                    Daftar ini adalah rekod rasmi haiwan kategori A dan hendaklah dikemaskini secara berkala<br>
+                    This register is the official record of Category A animals and must be updated regularly
+                </p>
             </div>
         </div>
     </main>
