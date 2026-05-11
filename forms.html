@@ -9,6 +9,8 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/static/css/gvet-ui.css" />
+      <script src="/static/js/gvet-ui.js"></script>
   </head>
   <body class="bg-gray-50">
     <header
@@ -25,12 +27,21 @@
               </p>
             </div>
           </div>
-          <button
-            onclick="window.location.href = '/dashboard'"
-            class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg"
-          >
-            <i class="fas fa-arrow-left mr-2"></i>Back
-          </button>
+          <div class="flex items-center space-x-3">
+            <button
+              onclick="toggleTheme()"
+              class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg shadow-lg transition-all transform hover:scale-105"
+              title="Toggle Dark/Light Mode"
+            >
+              <i id="theme-icon" class="fas fa-moon"></i>
+            </button>
+            <button
+              onclick="window.location.href = '/dashboard'"
+              class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg"
+            >
+              <i class="fas fa-arrow-left mr-2"></i>Back
+            </button>
+          </div>
         </div>
       </div>
     </header>
